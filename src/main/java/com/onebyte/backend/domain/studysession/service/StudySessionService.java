@@ -1,5 +1,6 @@
 package com.onebyte.backend.domain.studysession.service;
 
+import com.onebyte.backend.domain.focus.service.FocusStreamTokenIssuer;
 import com.onebyte.backend.domain.material.entity.StudyMaterial;
 import com.onebyte.backend.domain.studysession.dto.ActiveSessionResponse;
 import com.onebyte.backend.domain.studysession.dto.BreakEndResponse;
@@ -39,6 +40,7 @@ public class StudySessionService {
     private final StudySessionCloser studySessionCloser;
     private final StudySessionFinder studySessionFinder;
     private final StudySessionStatsReader studySessionStatsReader;
+    private final FocusStreamTokenIssuer focusStreamTokenIssuer;
     // User, UserStudySetting, StudyMaterial은 다른 담당 도메인이라 Repository가 생기기 전까지 EntityManager로 조회
     private final EntityManager em;
 
@@ -89,7 +91,8 @@ public class StudySessionService {
                 .screenMode(screenMode)
                 .build();
 
-        return SessionResponse.from(studySessionRepository.save(session));
+        StudySession saved = studySessionRepository.save(session);
+        return SessionResponse.from(saved, focusStreamTokenIssuer.issue(saved));
     }
 
     /**
@@ -110,7 +113,9 @@ public class StudySessionService {
         StudyBreak currentBreak = studyBreakRepository
                 .findFirstBySession_IdAndEndedAtIsNull(session.getId())
                 .orElse(null);
-        return ActiveSessionResponse.of(session, sumEndedBreakSeconds(session.getId()), currentBreak);
+        // 새로고침·토큰 만료 시 재연결할 수 있게 매번 새 토큰을 발급
+        return ActiveSessionResponse.of(session, sumEndedBreakSeconds(session.getId()), currentBreak,
+                focusStreamTokenIssuer.issue(session));
     }
 
     /** 세션 활동 유지 (학습 화면이 1분마다 호출) */
@@ -210,7 +215,7 @@ public class StudySessionService {
         }
         StudySession session = studySessionFinder.getActiveSession(sessionId, userId);
         session.changeFocusTracking(request.enabled());
-        return FocusTrackingResponse.from(session);
+        return FocusTrackingResponse.from(session, focusStreamTokenIssuer.issue(session));
     }
 
     private boolean hasNoFocusEvent(EndSessionResponse.FocusEventStats stats) {

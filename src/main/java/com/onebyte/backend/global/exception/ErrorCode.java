@@ -55,6 +55,8 @@ public enum ErrorCode {
     INVALID_EVENT_TYPE(HttpStatus.BAD_REQUEST, "정의되지 않은 이벤트 종류입니다."),
     INVALID_EVENT_TIME(HttpStatus.BAD_REQUEST, "이벤트 시각이 올바르지 않습니다."),
     MISSING_FEATURE_SAMPLE(HttpStatus.BAD_REQUEST, "오탐 이벤트에는 featureSample이 필요합니다."),
+    INVALID_CALIBRATION(HttpStatus.BAD_REQUEST, "캘리브레이션 값이 올바르지 않습니다."),
+    CALIBRATION_NOT_FOUND(HttpStatus.NOT_FOUND, "캘리브레이션 기록이 없습니다."),
 
     // ===== 학습 자료 =====
     MATERIAL_NOT_FOUND(HttpStatus.NOT_FOUND, "선택한 학습자료를 찾을 수 없습니다."),

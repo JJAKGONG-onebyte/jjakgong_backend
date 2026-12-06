@@ -20,7 +20,10 @@ public record SessionResponse(
         MaterialResponse material
 ) {
 
-    public static SessionResponse from(StudySession session) {
+    /**
+     * @param focusStream 집중 감지 WebSocket 접속 정보. 트래킹 OFF면 null
+     */
+    public static SessionResponse from(StudySession session, FocusStreamResponse focusStream) {
         return new SessionResponse(
                 session.getId(),
                 session.getStartedAt(),
@@ -30,12 +33,12 @@ public record SessionResponse(
                 session.isFocusTrackingEnabled(),
                 session.getFocusSensitivity(),
                 session.getScreenMode(),
-                null, // AI 서버 연동 전까지 null
+                focusStream,
                 MaterialResponse.from(session)
         );
     }
 
-    /** 집중 감지 WebSocket 접속 정보 (AI 서버 연동 시 사용) */
+    /** 집중 감지 WebSocket 접속 정보 (AI 서버) */
     public record FocusStreamResponse(String url, String token, LocalDateTime expiresAt) {
     }
 
