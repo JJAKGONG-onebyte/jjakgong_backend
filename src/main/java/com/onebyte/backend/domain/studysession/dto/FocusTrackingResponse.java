@@ -8,8 +8,8 @@ public record FocusTrackingResponse(
         boolean focusTrackingEnabled,
         FocusStreamResponse focusStream
 ) {
-    public static FocusTrackingResponse from(StudySession session) {
-        // focusStream은 AI 서버 연동 전까지 null
-        return new FocusTrackingResponse(session.getId(), session.isFocusTrackingEnabled(), null);
+    /** focusStream: ON으로 바꾼 경우 WebSocket 접속 정보, OFF면 null */
+    public static FocusTrackingResponse from(StudySession session, FocusStreamResponse focusStream) {
+        return new FocusTrackingResponse(session.getId(), session.isFocusTrackingEnabled(), focusStream);
     }
 }

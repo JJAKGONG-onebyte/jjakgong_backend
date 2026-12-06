@@ -47,4 +47,12 @@ public class FocusCalibration {
         this.sampleCount = sampleCount;
         this.calibratedAt = LocalDateTime.now();
     }
+
+    /** 세션 중 다시 캘리브레이션하면 덮어쓴다 */
+    public void update(String screenView, String materialView, int sampleCount) {
+        this.screenView = screenView;
+        this.materialView = materialView;
+        this.sampleCount = sampleCount;
+        this.calibratedAt = LocalDateTime.now();
+    }
 }

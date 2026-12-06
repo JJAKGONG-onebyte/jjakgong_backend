@@ -26,9 +26,11 @@ public record ActiveSessionResponse(
     /**
      * @param totalBreakSeconds 끝난 휴식 시간 합계(초)
      * @param currentBreak      진행 중인 휴식 (없으면 null)
+     * @param focusStream       새로 발급한 WebSocket 접속 정보 (트래킹 OFF면 null)
      */
-    public static ActiveSessionResponse of(StudySession session, long totalBreakSeconds, StudyBreak currentBreak) {
-        SessionResponse base = SessionResponse.from(session);
+    public static ActiveSessionResponse of(StudySession session, long totalBreakSeconds, StudyBreak currentBreak,
+                                           SessionResponse.FocusStreamResponse focusStream) {
+        SessionResponse base = SessionResponse.from(session, focusStream);
         return new ActiveSessionResponse(
                 base.sessionId(),
                 base.startedAt(),

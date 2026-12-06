@@ -45,3 +45,8 @@ password-reset:
 
 internal:
   api-key: ${INTERNAL_API_KEY:}
+
+focus-stream:
+  secret: ${FOCUS_STREAM_SECRET:}
+  url: ${FOCUS_STREAM_URL:ws://localhost:8000/ws/focus}
+  expiration-minutes: 120
