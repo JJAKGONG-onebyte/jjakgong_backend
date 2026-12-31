@@ -1,5 +1,7 @@
 package com.onebyte.backend.domain.studysetting.service;
 
+import com.onebyte.backend.domain.studysetting.dto.FocusSensitivityRequest;
+import com.onebyte.backend.domain.studysetting.dto.FocusSensitivityResponse;
 import com.onebyte.backend.domain.studysetting.dto.PomodoroRequest;
 import com.onebyte.backend.domain.studysetting.dto.PomodoroResponse;
 import com.onebyte.backend.domain.studysetting.dto.ScreenModeRequest;
@@ -49,6 +51,14 @@ public class StudySettingService {
         UserStudySetting setting = getOrCreate(userId);
         setting.changeWebcam(request.enabled());
         return TrackingStateResponse.from(setting);
+    }
+
+    /** 단속 강도 변경. 진행 중인 세션에는 영향이 없고 다음 학습부터 집중 감지 토큰에 담긴다 */
+    @Transactional
+    public FocusSensitivityResponse updateFocusSensitivity(Long userId, FocusSensitivityRequest request) {
+        UserStudySetting setting = getOrCreate(userId);
+        setting.changeFocusSensitivity(request.focusSensitivity());
+        return new FocusSensitivityResponse(setting.getFocusSensitivity());
     }
 
     @Transactional
