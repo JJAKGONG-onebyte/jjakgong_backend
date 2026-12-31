@@ -71,7 +71,6 @@ public enum ErrorCode {
 
     // ===== 문제 생성 및 풀이 / LLM =====
     MATERIAL_REQUIRED(HttpStatus.BAD_REQUEST, "학습 자료를 선택해야 문제를 만들 수 있어요."),
-    MATERIAL_TEXT_UNREADABLE(HttpStatus.BAD_REQUEST, "자료에서 텍스트를 읽지 못해 문제를 만들 수 없어요."),
     PROBLEM_NOT_FOUND(HttpStatus.NOT_FOUND, "문제를 찾을 수 없습니다."),
     PROBLEM_ALREADY_SUBMITTED(HttpStatus.CONFLICT, "이미 답안을 제출한 문제입니다."),
     PROBLEM_GENERATION_IN_PROGRESS(HttpStatus.CONFLICT, "문제를 만드는 중이에요."),

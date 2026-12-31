@@ -1,6 +1,7 @@
 package com.onebyte.backend.domain.problem.service;
 
-import com.onebyte.backend.domain.material.extract.MaterialTextExtractor;
+import com.onebyte.backend.domain.material.service.ExtractedMaterial;
+import com.onebyte.backend.domain.material.service.MaterialTextService;
 import com.onebyte.backend.domain.problem.dto.ProblemResponse;
 import com.onebyte.backend.domain.problem.dto.SubmissionResponse;
 import com.onebyte.backend.domain.problem.entity.Problem;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 /** LLM 호출 동안 DB 커넥션을 잡지 않도록 트랜잭션을 나눠서 처리한다. */
 @Service
@@ -34,7 +36,7 @@ public class ProblemService {
     private final StudySessionRepository studySessionRepository;
     private final ProblemRepository problemRepository;
     private final ProblemSubmissionRepository submissionRepository;
-    private final MaterialTextExtractor textExtractor;
+    private final MaterialTextService materialTextService;
     private final ProblemAi problemAi;
     private final ObjectMapper objectMapper;
     private final TransactionTemplate tx;
@@ -57,10 +59,10 @@ public class ProblemService {
             throw new CustomException(ErrorCode.PROBLEM_GENERATION_IN_PROGRESS);
         }
         try {
-            String text = textExtractor.extract(plan.materialId());
-            if (text == null || text.isBlank()) {
-                throw new CustomException(ErrorCode.MATERIAL_TEXT_UNREADABLE);
-            }
+            ExtractedMaterial extracted = materialTextService.extract(userId, plan.materialId());
+            String text = extracted.pages().stream()
+                    .map(ExtractedMaterial.Page::text)
+                    .collect(Collectors.joining("\n\n"));
             ProblemAi.Generated g = problemAi.generate(plan.type(), text, plan.previous());
             return tx.execute(status -> save(userId, sessionId, plan, g));
         } finally {
