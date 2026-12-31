@@ -65,6 +65,7 @@ public enum ErrorCode {
     UNSUPPORTED_FILE_TYPE(HttpStatus.BAD_REQUEST, "PDF, TXT 파일만 업로드할 수 있습니다."),
     INVALID_FILE_CONTENT(HttpStatus.BAD_REQUEST, "파일 내용이 형식과 맞지 않습니다."),
     FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "파일 용량은 10MB 이하여야 합니다."),
+    TEXT_EXTRACTION_FAILED(HttpStatus.UNPROCESSABLE_CONTENT, "자료에서 텍스트를 읽을 수 없습니다."),
     FILE_STORAGE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "파일을 처리하지 못했습니다. 잠시 후 다시 시도해주세요.");
 
     private final HttpStatus status;
