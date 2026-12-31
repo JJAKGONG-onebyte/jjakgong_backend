@@ -68,6 +68,11 @@ public class UserStudySetting {
         return setting;
     }
 
+    /** 단속 강도 변경. 다음에 시작하는 학습 세션부터 적용된다 (세션 시작 시 복사) */
+    public void changeFocusSensitivity(FocusSensitivity focusSensitivity) {
+        this.focusSensitivity = focusSensitivity;
+    }
+
     /** 마지막으로 사용한 학습 화면 모드 저장 */
     public void changeScreenMode(ScreenMode screenMode) {
         this.screenMode = screenMode;

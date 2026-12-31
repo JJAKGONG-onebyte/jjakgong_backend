@@ -1,5 +1,7 @@
 package com.onebyte.backend.domain.studysetting.controller;
 
+import com.onebyte.backend.domain.studysetting.dto.FocusSensitivityRequest;
+import com.onebyte.backend.domain.studysetting.dto.FocusSensitivityResponse;
 import com.onebyte.backend.domain.studysetting.dto.PomodoroRequest;
 import com.onebyte.backend.domain.studysetting.dto.PomodoroResponse;
 import com.onebyte.backend.domain.studysetting.dto.ScreenModeRequest;
@@ -49,6 +51,13 @@ public class StudySettingController {
             @AuthenticationPrincipal Long userId,
             @Valid @RequestBody ToggleRequest request) {
         return ApiResponse.ok(studySettingService.updateWebcam(userId, request));
+    }
+
+    @PutMapping("/focus-sensitivity")
+    public ApiResponse<FocusSensitivityResponse> updateFocusSensitivity(
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody FocusSensitivityRequest request) {
+        return ApiResponse.ok(studySettingService.updateFocusSensitivity(userId, request));
     }
 
     @PutMapping("/screen-mode")
