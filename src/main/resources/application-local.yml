@@ -17,3 +17,7 @@ jwt:
 
 password-reset:
   hmac-secret: local-dev-reset-code-secret-change-me
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: gemini-3.8-flash

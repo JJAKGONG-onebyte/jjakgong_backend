@@ -1,3 +1,4 @@
+
 package com.onebyte.backend.global.exception;
 
 import org.springframework.http.HttpStatus;
@@ -66,7 +67,15 @@ public enum ErrorCode {
     INVALID_FILE_CONTENT(HttpStatus.BAD_REQUEST, "파일 내용이 형식과 맞지 않습니다."),
     FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "파일 용량은 10MB 이하여야 합니다."),
     TEXT_EXTRACTION_FAILED(HttpStatus.UNPROCESSABLE_CONTENT, "자료에서 텍스트를 읽을 수 없습니다."),
-    FILE_STORAGE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "파일을 처리하지 못했습니다. 잠시 후 다시 시도해주세요.");
+    FILE_STORAGE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "파일을 처리하지 못했습니다. 잠시 후 다시 시도해주세요."),
+
+    // ===== 문제 생성 및 풀이 / LLM =====
+    MATERIAL_REQUIRED(HttpStatus.BAD_REQUEST, "학습 자료를 선택해야 문제를 만들 수 있어요."),
+    PROBLEM_NOT_FOUND(HttpStatus.NOT_FOUND, "문제를 찾을 수 없습니다."),
+    PROBLEM_ALREADY_SUBMITTED(HttpStatus.CONFLICT, "이미 답안을 제출한 문제입니다."),
+    PROBLEM_GENERATION_IN_PROGRESS(HttpStatus.CONFLICT, "문제를 만드는 중이에요."),
+    PROBLEM_GENERATION_FAILED(HttpStatus.BAD_GATEWAY, "문제를 만들지 못했어요. 잠시 후 다시 시도해 주세요."),
+    LLM_REQUEST_FAILED(HttpStatus.BAD_GATEWAY, "AI 응답을 받지 못했어요. 잠시 후 다시 시도해 주세요.");
 
     private final HttpStatus status;
     private final String message;
